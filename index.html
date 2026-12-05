@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23F5D928'/%3E%3Cg transform='translate(125,83) scale(2.25)'%3E%3Cpath d='M67 18 C43 18 27 36 27 58 C27 82 51 108 67 128 C83 108 107 82 107 58 C107 36 91 18 67 18Z' fill='%23202124'/%3E%3Cpath d='M67 42 C55 34 43 44 43 60 C43 75 54 88 67 94 C80 88 91 75 91 60 C91 44 79 34 67 42Z' fill='%23F5D928'/%3E%3Cpath d='M69 19 C73 5 91 1 104 7 C99 21 85 29 69 19Z' fill='%2376B947'/%3E%3C/g%3E%3C/svg%3E" />
+<meta name="theme-color" content="#202124" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+    <title>منصة ليمون — للتجّار وأصحاب المحلات</title>
+    <meta name="description" content="منصة ليمون منصة طلبات متكاملة تربط محلات صبيح وهيهيا والزقازيق بعملاء المنطقة. سجّل محلك، اعرض منتجاتك، واستقبل الطلبات بعمولة واضحة وتوصيل بمناديب مسجّلين." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --lemon: #F5D928;
+        --lemon-600: #DBC328;
+        --lemon-100: #FDF8D8;
+        --green-500: #76B947;
+        --green-600: #6AA442;
+        --green-text: #486734;
+        --charcoal: #202124;
+        --cream: #FFFBEA;
+        --ink: #202124;
+        --muted: #5E5E5B;
+        --bg: #FFFBEA;
+        --bg-alt: #FFFFFF;
+        --card: #FFFFFF;
+        --border: #E9E5D6;
+        --border-strong: #B3B1A7;
+        --input-bg: #FFFFFF;
+        --thead: #E9E5D6;
+        --shadow: none;
+        --footer-bg: #202124;
+        --footer-ink: #D2CFC2;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --green-text: #91C76C;
+          --ink: #FFFBEA;
+          --muted: #B3B1A7;
+          --bg: #16171A;
+          --bg-alt: #202124;
+          --card: #202124;
+          --border: #34363B;
+          --border-strong: #797873;
+          --input-bg: #16171A;
+          --thead: #323234;
+          --footer-bg: #101114;
+          --footer-ink: #B3B1A7;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.8;
+        font-size: 16px;
+      }
+      img, svg { display: block; }
+      a { color: var(--ink); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Top utility bar ---------- */
+      .topbar {
+        background: var(--lemon);
+        color: var(--charcoal);
+        font-size: 13.5px;
+      }
+      .topbar .wrap {
+        display: flex; flex-wrap: wrap; gap: 4px 28px;
+        align-items: center; justify-content: flex-end;
+        padding-top: 6px; padding-bottom: 6px;
+      }
+      .topbar span { display: inline-flex; align-items: center; gap: 7px; }
+      .topbar svg { flex: none; }
+      .topbar a { color: var(--charcoal); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; }
+      .topbar a:hover { text-decoration: underline; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        background: var(--charcoal);
+        border-bottom: 1px solid #323234;
+        position: sticky; top: 0; z-index: 50;
+      }
+      header.site .wrap {
+        display: flex; align-items: center; gap: 20px;
+        padding-top: 12px; padding-bottom: 12px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--cream); }
+      .brand .name { line-height: 1.25; }
+      .brand .name strong { font-size: 21px; font-weight: 700; display: block; }
+      .brand .name small { font-size: 12.5px; color: var(--lemon); display: block; font-family: "Inter", "IBM Plex Sans Arabic", sans-serif; }
+      nav.main { margin-inline-start: auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+      nav.main a {
+        color: var(--cream); text-decoration: none; font-weight: 500; font-size: 15px;
+        padding: 10px 12px; border-radius: 12px; min-height: 40px;
+        display: inline-flex; align-items: center;
+      }
+      nav.main a:hover { background: rgba(255,251,234,.14); color: var(--cream); }
+      nav.main a.btn-lemon { color: var(--charcoal); }
+      nav.main a.btn-lemon:hover { color: var(--charcoal); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-family: inherit; font-weight: 700; font-size: 15.5px;
+        padding: 10px 22px; min-height: 48px; border-radius: 12px;
+        border: 1px solid transparent; cursor: pointer; text-decoration: none;
+        transition: background .15s ease;
+      }
+      .btn-primary { background: var(--lemon); color: var(--charcoal); }
+      .btn-primary:hover { background: var(--lemon-600); }
+      .btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+      .btn-outline:hover { background: var(--lemon-100); color: var(--charcoal); }
+      .btn-light { background: var(--lemon); color: var(--charcoal); }
+      .btn-light:hover { background: var(--lemon-600); }
+      .btn-lemon { background: var(--lemon); color: var(--charcoal); }
+      .btn-lemon:hover { background: var(--lemon-600); }
+      .btn-ghostlight { background: transparent; color: var(--cream); border-color: rgba(255,251,234,.65); }
+      .btn-ghostlight:hover { background: rgba(255,251,234,.12); }
+      .btn-wa { background: var(--green-500); color: var(--charcoal); }
+      .btn-wa:hover { background: var(--green-600); }
+      nav.main .btn { margin-inline-start: 8px; }
+
+      /* ---------- Hero ---------- */
+      .hero { background: var(--charcoal); color: var(--cream); }
+      .hero .wrap { padding-top: 52px; padding-bottom: 48px; }
+      .hero .hero-name {
+        margin: 0 0 2px; font-size: 21px; font-weight: 700; color: var(--cream); line-height: 1.5;
+      }
+      .hero .hero-slogan {
+        margin: 0 0 18px; font-size: 42px; font-weight: 700; line-height: 1.45; color: var(--lemon);
+      }
+      .hero h1 {
+        margin: 0 0 14px; font-size: 34px; line-height: 1.45; font-weight: 700; max-width: 720px;
+      }
+      .hero p.lead { margin: 0 0 26px; font-size: 17.5px; max-width: 680px; color: #D2CFC2; }
+      .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero-stats {
+        border-top: 1px solid rgba(255,251,234,.28);
+        margin-top: 40px; padding-top: 24px;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      }
+      .hero-stats .stat b { display: block; font-size: 24px; font-weight: 700; line-height: 1.3; font-family: "Inter", "IBM Plex Sans Arabic", sans-serif; }
+      .hero-stats .stat span { font-size: 13.5px; color: #B3B1A7; }
+
+
+      /* Sections quick-nav buttons (homepage) */
+      .sections-bar { background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+      .sections-bar .wrap { padding-top: 28px; padding-bottom: 30px; }
+      .sections-bar h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+      .sections-bar .bar-sub { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+      .sec-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+      .sec-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--charcoal); color: var(--lemon); text-decoration: none;
+        font-weight: 700; font-size: 15px; padding: 10px 20px; min-height: 48px;
+        border-radius: 12px; border: 1px solid var(--charcoal);
+        transition: background .15s ease, color .15s ease;
+      }
+      .sec-btn:hover { background: var(--lemon); color: var(--charcoal); border-color: var(--lemon); }
+      .sec-btn.hot { background: var(--lemon); color: var(--charcoal); border-color: var(--lemon); }
+      .sec-btn.hot:hover { background: var(--charcoal); color: var(--lemon); border-color: var(--charcoal); }
+      .sec-btn.local { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+      .sec-btn.local:hover { background: var(--charcoal); color: var(--lemon); border-color: var(--charcoal); }
+      .sections-bar .bar-label { margin: 20px 0 10px; font-weight: 800; font-size: 15px; }
+      /* ---------- Sections ---------- */
+      section { padding: 56px 0; }
+      section.alt { background: var(--bg-alt); }
+      h2.sec {
+        margin: 0 0 8px; font-size: 26px; font-weight: 800; line-height: 1.5;
+      }
+      p.sec-sub { margin: 0 0 32px; color: var(--muted); max-width: 720px; font-size: 16px; }
+
+      .grid { display: grid; gap: 18px; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .card {
+        background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+        padding: 22px; box-shadow: var(--shadow);
+      }
+      .card h3 { margin: 0 0 8px; font-size: 17.5px; font-weight: 700; }
+      .card p { margin: 0; color: var(--muted); font-size: 15px; }
+      .card .ic {
+        width: 44px; height: 44px; border-radius: 12px; background: var(--bg);
+        border: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+      }
+
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+      .step {
+        background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+        padding: 22px; box-shadow: var(--shadow);
+      }
+      .step .num {
+        width: 36px; height: 36px; border-radius: 50%;
+        background: var(--lemon); color: var(--charcoal); font-weight: 700; font-size: 17px;
+        font-family: "Inter", "IBM Plex Sans Arabic", sans-serif;
+        display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 700; }
+      .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+      /* Sector list */
+      .sector {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
+      }
+      .sector .ic {
+        width: 42px; height: 42px; flex: none; border-radius: 12px; background: var(--bg);
+        border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      }
+      .sector h3 { margin: 0 0 4px; font-size: 16.5px; font-weight: 700; }
+      .sector p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+      /* Platform section chips + group titles */
+      .group-title { margin: 30px 0 14px; font-size: 19px; font-weight: 800; }
+      .group-title.first { margin-top: 0; }
+      .cat-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+      .cat-list li {
+        background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+        padding: 7px 16px; font-weight: 600; font-size: 14.5px; box-shadow: var(--shadow);
+      }
+      .cat-list li.hot { background: var(--lemon); border-color: var(--lemon); color: var(--charcoal); font-weight: 700; }
+
+      /* Table */
+      .table-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
+      table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      thead th {
+        background: var(--thead); color: var(--ink); text-align: right; font-weight: 700;
+        padding: 13px 18px; font-size: 15px;
+      }
+      tbody td { padding: 13px 18px; border-top: 1px solid var(--border); vertical-align: top; }
+      tbody tr:nth-child(even) { background: var(--bg-alt); }
+      td.rate { font-weight: 700; color: var(--green-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .table-note { margin: 14px 2px 0; color: var(--muted); font-size: 14px; }
+
+      /* Calculator + form panels */
+      .panel {
+        background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+        padding: 26px; box-shadow: var(--shadow);
+      }
+      .panel h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+      .panel .hint { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; }
+      label.f { display: block; font-weight: 700; font-size: 14.5px; margin: 0 0 6px; }
+      .field { margin-bottom: 16px; }
+      input[type="text"], input[type="tel"], input[type="number"], input[type="password"], select, textarea {
+        width: 100%; font-family: inherit; font-size: 15.5px; color: var(--ink);
+        background: var(--input-bg); border: 1px solid var(--border-strong); border-radius: 12px;
+        padding: 10px 12px; min-height: 44px;
+      }
+      textarea { min-height: 84px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+      .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+      .calc-results .r {
+        border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: var(--bg-alt);
+      }
+      .calc-results .r span { display: block; font-size: 13.5px; color: var(--muted); }
+      .calc-results .r b { display: block; font-size: 21px; font-weight: 800; margin-top: 2px; }
+      .calc-results .r.net b { color: var(--green-text); }
+      @media (prefers-color-scheme: dark) {
+        .card .ic svg *, .sector .ic svg * { stroke: #F5D928; }
+      }
+
+      /* FAQ */
+      .faq details {
+        background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+        margin-bottom: 12px; box-shadow: var(--shadow);
+      }
+      .faq summary {
+        cursor: pointer; font-weight: 700; font-size: 16px; padding: 16px 20px;
+        min-height: 52px; display: flex; align-items: center; list-style: none;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: "+"; margin-inline-start: auto; font-size: 22px; font-weight: 400; color: var(--ink); line-height: 1;
+      }
+      .faq details[open ] summary::after { content: "−"; }
+      .faq details p { margin: 0; padding: 0 20px 18px; color: var(--muted); font-size: 15px; }
+
+      /* Join form */
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+      .form-grid .full { grid-column: 1 / -1; }
+      .summary-box {
+        display: none; margin-top: 22px; border: 1px solid var(--border-strong);
+        border-radius: 12px; background: var(--bg-alt); padding: 18px 20px;
+      }
+      .summary-box.show { display: block; }
+      .summary-box h4 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+      .summary-box pre {
+        margin: 0 0 14px; white-space: pre-wrap; word-break: break-word;
+        font-family: inherit; font-size: 15px; line-height: 1.9;
+      }
+      .summary-box .row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .summary-note { margin: 14px 0 0; color: var(--muted); font-size: 14.5px; }
+      .form-error { display: none; color: #B3261E; font-size: 14.5px; margin: 0 0 14px; font-weight: 600; }
+      .form-error.show { display: block; }
+      @media (prefers-color-scheme: dark) { .form-error { color: #DD9D9A; } }
+      .copied-note { display: none; color: var(--green-text); font-weight: 700; font-size: 14.5px; align-self: center; }
+      .copied-note.show { display: inline; }
+
+      /* CTA band */
+      .cta-band { background: var(--charcoal); color: var(--cream); }
+      .cta-band .wrap {
+        padding-top: 44px; padding-bottom: 44px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; justify-content: space-between;
+      }
+      .cta-band h2 { margin: 0 0 6px; font-size: 24px; font-weight: 700; }
+      .cta-band p { margin: 0; color: #B3B1A7; max-width: 560px; }
+
+      /* Footer */
+      footer { background: var(--footer-bg); color: var(--footer-ink); }
+      footer .wrap { padding-top: 40px; padding-bottom: 28px; }
+      .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+      footer h4 { color: var(--cream); margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+      footer p { margin: 0; font-size: 14.5px; }
+      footer ul { margin: 0; padding: 0; list-style: none; }
+      footer ul li { margin-bottom: 6px; }
+      footer ul a { color: var(--footer-ink); text-decoration: none; font-size: 14.5px; padding: 4px 0; display: inline-block; min-height: 32px; }
+      footer ul a:hover { color: var(--cream); text-decoration: underline; }
+      .foot-slogan {
+        margin: 0 0 10px; font-size: 19px; font-weight: 700; line-height: 1.6; color: var(--lemon);
+      }
+      .foot-bottom {
+        border-top: 1px solid rgba(255,255,255,.16); padding-top: 18px;
+        display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; font-size: 13.5px;
+      }
+      .foot-bottom a { color: var(--cream); font-weight: 700; text-decoration: none; }
+      .foot-bottom a:hover { text-decoration: underline; }
+
+      /* Courier requirements / benefits lists */
+      .req-list { margin: 0; padding: 0; list-style: none; }
+      .req-list li {
+        padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 15px;
+        display: flex; gap: 10px; color: var(--muted);
+      }
+      .req-list li:last-child { border-bottom: none; padding-bottom: 2px; }
+      .req-list li::before { content: "✓"; color: var(--green-text); font-weight: 700; flex: none; }
+
+      /* ---------- Admin view ---------- */
+      body.admin-mode .topbar,
+      body.admin-mode header.site,
+      body.admin-mode main,
+      body.admin-mode footer { display: none; }
+      #admin-view { min-height: 100vh; background: var(--bg); }
+      .admin-top { background: var(--charcoal); color: var(--cream); }
+      .admin-top-in {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+        padding-top: 14px; padding-bottom: 14px;
+      }
+      .admin-top-in strong { font-size: 19px; font-weight: 800; }
+      .admin-top-in .row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .admin-body { padding-top: 34px; padding-bottom: 52px; }
+      .admin-pin { max-width: 480px; margin: 26px auto 0; }
+      .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+      .admin-stats .r {
+        border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+        background: var(--card); box-shadow: var(--shadow);
+      }
+      .admin-stats .r span { display: block; font-size: 13.5px; color: var(--muted); }
+      .admin-stats .r b { display: block; font-size: 26px; font-weight: 800; margin-top: 2px; }
+      .admin-block { margin-bottom: 28px; }
+      .admin-block h3 { margin: 0 0 12px; font-size: 19px; font-weight: 800; }
+      .empty-note {
+        border: 1px dashed var(--border-strong); border-radius: 12px; padding: 18px 20px;
+        color: var(--muted); background: var(--card); font-size: 15px;
+      }
+      .admin-note {
+        margin-bottom: 22px; padding: 14px 18px; border-radius: 12px;
+        border: 1px solid var(--border-strong); background: var(--lemon-100);
+        color: #202124; font-size: 15px; font-weight: 500; line-height: 1.8;
+        display: flex; gap: 10px; align-items: flex-start;
+      }
+      .admin-note strong { flex: none; font-weight: 800; }
+      @media (max-width: 620px) { .admin-stats { grid-template-columns: 1fr; } }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .grid-3 { grid-template-columns: 1fr 1fr; }
+        .steps { grid-template-columns: 1fr 1fr; }
+        .hero-stats { grid-template-columns: 1fr 1fr; }
+        .foot-grid { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 620px) {
+        body { font-size: 15.5px; }
+        section { padding: 42px 0; }
+        .hero .hero-slogan { font-size: 31px; }
+        .hero h1 { font-size: 27px; }
+        .hero .wrap { padding-top: 38px; padding-bottom: 36px; }
+        .grid-3, .grid-2, .steps, .form-grid, .foot-grid, .calc-results { grid-template-columns: 1fr; }
+        header.site .wrap { flex-wrap: wrap; }
+        nav.main { margin-inline-start: 0; width: 100%; }
+        nav.main a { padding: 10px 9px; font-size: 14.5px; }
+        thead th, tbody td { padding: 11px 13px; font-size: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- شريط علوي -->
+    <div class="topbar">
+      <div class="wrap">
+        <span>
+          <a href="https://wa.me/201288904626" target="_blank" rel="noopener" aria-label="تواصل مع فريق منصة ليمون عبر واتساب">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#202124" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+            واتساب فريق المنصة: <span dir="ltr">+201288904626</span>
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <!-- الترويسة -->
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="منصة ليمون">
+          <svg width="40" height="47" viewBox="0 0 112 132" aria-hidden="true">
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 43 H34 M3 59 H29 M13 75 H34" stroke="#F5D928" stroke-width="7" fill="none"/>
+              <path d="M67 18 C43 18 27 36 27 58 C27 82 51 108 67 128 C83 108 107 82 107 58 C107 36 91 18 67 18Z" fill="#F5D928"/>
+              <path d="M67 42 C55 34 43 44 43 60 C43 75 54 88 67 94 C80 88 91 75 91 60 C91 44 79 34 67 42Z" fill="#202124"/>
+              <path d="M69 19 C73 5 91 1 104 7 C99 21 85 29 69 19Z" fill="#76B947"/>
+            </g>
+          </svg>
+          <span class="name">
+            <strong>منصة ليمون</strong>
+            <small>Lemon Platform — للتجّار</small>
+          </span>
+        </a>
+        <nav class="main" aria-label="التنقل الرئيسي">
+          <a href="#benefits">المزايا</a>
+          <a href="#how">كيف تعمل المنصة</a>
+          <a href="#sectors">الأقسام</a>
+          <a href="#fees">العمولات</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+          <a href="#courier">انضم كمندوب توصيل</a>
+          <a href="#admin">الإدارة</a>
+          <a class="btn btn-lemon" href="#join">سجّل محلك</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+
+      <!-- الواجهة -->
+      <div class="hero">
+        <div class="wrap">
+          <svg width="54" height="64" viewBox="0 0 112 132" aria-hidden="true" style="margin-bottom:14px">
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 43 H34 M3 59 H29 M13 75 H34" stroke="#F5D928" stroke-width="7" fill="none"/>
+              <path d="M67 18 C43 18 27 36 27 58 C27 82 51 108 67 128 C83 108 107 82 107 58 C107 36 91 18 67 18Z" fill="#F5D928"/>
+              <path d="M67 42 C55 34 43 44 43 60 C43 75 54 88 67 94 C80 88 91 75 91 60 C91 44 79 34 67 42Z" fill="#202124"/>
+              <path d="M69 19 C73 5 91 1 104 7 C99 21 85 29 69 19Z" fill="#76B947"/>
+            </g>
+          </svg>
+          <p class="hero-name">منصة ليمون</p>
+          <p class="hero-slogan">كل طلباتك… لباب البيت</p>
+          <h1>محلك يستقبل طلبات من عملاء منطقتك — من غير ما تدير التوصيل بنفسك</h1>
+          <p class="lead">
+            منصة ليمون تجمع محلات صبيح وهيهيا والزقازيق في مكان واحد يطلب منه الأهالي،
+            والتوصيل يتم بمناديب مسجّلين في المنصة. أنت تعرض منتجاتك بأسعارك،
+            وتجهّز الطلب، وتدفع عمولة واضحة على الطلبات المنفّذة فقط.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-lemon" href="#join">قدّم طلب انضمام محلك</a>
+            <a class="btn btn-ghostlight" href="#courier">انضم كمندوب توصيل</a>
+            <a class="btn btn-ghostlight" href="#fees">اطّلع على جدول العمولات</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>15+ قسماً</b><span>أقسام رئيسية من الموبايلات إلى العطور — إضافة إلى خدمات محلية</span></div>
+            <div class="stat"><b>8% – 15%</b><span>عمولة حسب القطاع — تُدفع على الطلب المنفّذ فقط</span></div>
+            <div class="stat"><b>20 طلباً / يوم</b><span>هدف المرحلة الأولى بعد الإطلاق في صبيح وهيهيا والزقازيق</span></div>
+            <div class="stat"><b>كاش عند الاستلام</b><span>الدفع نقداً عند التسليم في المرحلة الأولى</span></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- أزرار الأقسام في الواجهة الرئيسية -->
+      <div class="sections-bar">
+        <div class="wrap">
+          <h2>أقسام منصة ليمون — كلها في مكان واحد</h2>
+          <p class="bar-sub">اختار القسم اللي يناسب نشاط محلك، واعرف مكانه في المنصة وعمولته قبل ما تسجّل.</p>
+          <div class="sec-btns">
+            <a class="sec-btn hot" href="#sectors">عروض اليوم</a>
+            <a class="sec-btn hot" href="#sectors">الكوبونات</a>
+            <a class="sec-btn" href="#sectors">موبايلات</a>
+            <a class="sec-btn" href="#sectors">إلكترونيات</a>
+            <a class="sec-btn" href="#sectors">السوبر ماركت</a>
+            <a class="sec-btn" href="#sectors">ليمون بلس</a>
+            <a class="sec-btn" href="#sectors">مستلزمات المنزل</a>
+            <a class="sec-btn" href="#sectors">الموضة</a>
+            <a class="sec-btn" href="#sectors">الأجهزة المنزلية</a>
+            <a class="sec-btn" href="#sectors">المساعدة</a>
+            <a class="sec-btn" href="#sectors">بطاقات الهدايا</a>
+            <a class="sec-btn" href="#sectors">وفّر باشتراك</a>
+            <a class="sec-btn" href="#sectors">العطور</a>
+            <a class="sec-btn" href="#join">ابدأ البيع — سجّل محلك</a>
+          </div>
+          <p class="bar-label">خدمات محلية من محلات منطقتك:</p>
+          <div class="sec-btns">
+            <a class="sec-btn local" href="#sectors">أكل وشرب</a>
+            <a class="sec-btn local" href="#sectors">صيدلية</a>
+            <a class="sec-btn local" href="#sectors">القرطاسية والأدوات المكتبية</a>
+            <a class="sec-btn local" href="#sectors">هدايا وطباعة</a>
+            <a class="sec-btn local" href="#sectors">أعمال الطالب</a>
+            <a class="sec-btn local" href="#sectors">خدمات منزلية وصيانة</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- المزايا -->
+      <section id="benefits">
+        <div class="wrap">
+          <h2 class="sec">لماذا تنضم المحلات إلى منصة ليمون؟</h2>
+          <p class="sec-sub">المنصة مصممة للمحل المحلي: لا إجراءات معقدة، ولا التزامات شهرية — تعرض منتجاتك، وتستقبل الطلبات، وتدفع عمولة على ما يتباع فعلياً.</p>
+          <div class="grid grid-3">
+            <div class="card">
+              <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16l-1.5 12h-13L4 7Z" stroke="#202124" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 7a4 4 0 0 1 8 0" stroke="#202124" stroke-width="1.8"/></svg></div>
+              <h3>عملاء جدد من منطقتك</h3>
+              <p>طلبات من أهالي صبيح وهيهيا والزقازيق والقرى المجاورة يصلون إلى محلك من خلال المنصة بدلاً من المرور عليه صدفة.</p>
+            </div>
+            <div class="card">
+              <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5" stroke="#202124" stroke-width="1.8"/><circle cx="18.5" cy="17" r="2.5" stroke="#202124" stroke-width="1.8"/><path d="M5.5 17 10 9h5l3.5 8M10 9 8.5 5H6" stroke="#202124" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <h3>توصيل بمناديب مسجّلين</h3>
+              <p>أسطول مناديب مسجّل في المنصة (موتوسيكلات وسيارات) يستلم الطلب من محلك ويوصّله للعميل — بدون ما توظّف مندوب خاص.</p>
+            </div>
+            <div class="card">
+              <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h14v16H5z" stroke="#202124" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4" stroke="#202124" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>عمولة واضحة من أول يوم</h3>
+              <p>نسبة محددة حسب قطاعك، مكتوبة في جدول العمولات بهذه الصفحة، وتُخصم من الطلبات المنفّذة فقط.</p>
+            </div>
+            <div class="card">
+              <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8.5Z" stroke="#202124" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20v-6h5v6" stroke="#202124" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <h3>صفحة خاصة بمحلك</h3>
+              <p>صفحة تعرض اسم محلك ومنتجاتك وأسعارك داخل المنصة، وتعدّلها متى احتجت — الأسعار أسعارك أنت.</p>
+            </div>
+            <div class="card">
+              <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" stroke="#202124" stroke-width="1.8"/><path d="M3 10h18" stroke="#202124" stroke-width="1.8"/><path d="M7 15h4" stroke="#202124" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <h3>الدفع كاش عند الاستلام</h3>
+              <p>العميل يدفع نقداً عند التسليم، فلا تحتاج حسابات بنكية أو بوابات دفع إلكترونية للبدء.</p>
+            </div>
+            <div class="card">
+              <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" stroke="#202124" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="#202124" stroke-width="1.8"/></svg></div>
+              <h3>فريق محلي قريب منك</h3>
+              <p>فريق يعرف منطقة صبيح وهيهيا والزقازيق ومحلاتها كويس، وتقدر تقابله وتتكلم معاه وجهاً لوجه وقت ما تحتاج.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- كيف تعمل -->
+      <section class="alt" id="how">
+        <div class="wrap">
+          <h2 class="sec">كيف تعمل المنصة؟ أربع خطوات</h2>
+          <p class="sec-sub">من تقديم الطلب حتى استلام أول طلبية، الإجراءات مباشرة ولا تحتاج خبرة تقنية.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <h3>قدّم طلب الانضمام</h3>
+              <p>املأ نموذج التسجيل في أسفل الصفحة ببيانات محلك ونشاطك ومنطقتك.</p>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <h3>أضف منتجاتك وأسعارك</h3>
+              <p>تُبنى صفحة محلك داخل المنصة بالمنتجات أو الخدمات التي تقدمها وبأسعارك الحالية.</p>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <h3>استقبل الطلب وجهّزه</h3>
+              <p>يصلك الطلب بتفاصيله، تجهّزه في محلك، والمندوب المسجّل يستلمه من عندك.</p>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <h3>التوصيل والتسوية</h3>
+              <p>المندوب يوصّل للعميل ويحصّل القيمة كاش، وتتم تسوية مستحقاتك بعد خصم عمولة المنصة المتفق عليها.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الأقسام -->
+      <section id="sectors">
+        <div class="wrap">
+          <h2 class="sec">أقسام منصة ليمون</h2>
+          <p class="sec-sub">المنصة سوق متكامل: أقسام رئيسية لكل احتياجات العميل، وإلى جانبها خدمات محلية تقدّمها محلات صبيح وهيهيا والزقازيق نفسها. الإطلاق يتم على مراحل: نبدأ بالقرطاسية أولاً، ثم الأكل والبقالة والسوبر ماركت في صبيح، وبعدها باقي الأقسام والخدمات في هيهيا والزقازيق تباعاً.</p>
+          <h3 class="group-title first">أقسام المنصة</h3>
+          <ul class="cat-list">
+            <li class="hot">عروض اليوم</li>
+            <li class="hot">الكوبونات</li>
+            <li>موبايلات</li>
+            <li>إلكترونيات</li>
+            <li>السوبر ماركت</li>
+            <li>ليمون بلس</li>
+            <li>مستلزمات المنزل</li>
+            <li>الموضة</li>
+            <li>الأجهزة المنزلية</li>
+            <li>المساعدة</li>
+            <li>بطاقات الهدايا</li>
+            <li>ابدأ البيع</li>
+            <li>وفّر باشتراك</li>
+            <li>العطور</li>
+          </ul>
+          <h3 class="group-title">خدمات محلية — من محلات منطقتك</h3>
+          <div class="grid grid-2">
+            <div class="sector">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3v7M8.5 3v7M5 10h3.5M6.75 3v18M17 3c-1.8 1.5-2.5 4-2.5 7 0 2 .8 3 2.5 3v8" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div><h3>أكل وشرب</h3><p>مطاعم، كافيهات، محلات عصائر وحلويات، وأكلات منزلية مرخّصة.</p></div>
+            </div>
+            <div class="sector">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 3.5h5V9H20v5.5h-5.5V20h-5v-5.5H4V9h5.5V3.5Z" stroke="#202124" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+              <div><h3>صيدلية</h3><p>أدوية ومستلزمات طبية وتجميلية من صيدليات المنطقة بالتوصيل.</p></div>
+            </div>
+            <div class="sector">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 4.5 5 5L8 21H3v-5L14.5 4.5Z" stroke="#202124" stroke-width="1.7" stroke-linejoin="round"/><path d="m12.5 6.5 5 5" stroke="#202124" stroke-width="1.7"/></svg></div>
+              <div><h3>القرطاسية والأدوات المكتبية</h3><p>قطاع الإطلاق الأول للمنصة — أدوات مدرسية ومكتبية ومستلزمات الطلاب.</p></div>
+            </div>
+            <div class="sector">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" stroke="#202124" stroke-width="1.7"/><path d="M12 10v10M4 14.5h16M12 10a2.8 2.8 0 1 1 2.8-2.8c0 1.8-2.8 2.8-2.8 2.8Zm0 0a2.8 2.8 0 1 0-2.8-2.8C9.2 9 12 10 12 10Z" stroke="#202124" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+              <div><h3>هدايا وطباعة</h3><p>هدايا المناسبات والتغليف والإكسسوارات، وطباعة حرارية على المجّات والتيشيرتات حسب الطلب.</p></div>
+            </div>
+            <div class="sector">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 2.5 9 12 14l9.5-5L12 4Z" stroke="#202124" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 11.5V17c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" stroke="#202124" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+              <div><h3>أعمال الطالب</h3><p>أبحاث وتلخيص وتصوير مستندات وخدمات طلابية متنوعة.</p></div>
+            </div>
+            <div class="sector">
+              <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="#202124" stroke-width="1.7"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="#202124" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+              <div><h3>خدمات منزلية وصيانة</h3><p>سباكة وكهرباء وصيانة أجهزة من فنّيي المنطقة المسجّلين في المنصة.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- العمولات -->
+      <section class="alt" id="fees">
+        <div class="wrap">
+          <h2 class="sec">جدول العمولات</h2>
+          <p class="sec-sub">العمولة نسبة من قيمة الطلب المنفّذ، تختلف حسب القطاع. لا توجد أي رسوم أخرى على المحل في نموذج العمل الحالي.</p>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr><th>القطاع</th><th>عمولة المنصة</th><th>ملاحظات</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>الطعام والمشروبات</td>
+                  <td class="rate">8% – 10%</td>
+                  <td>تُحدد النسبة النهائية عند الانضمام حسب نوع النشاط وحجم الطلبات.</td>
+                </tr>
+                <tr>
+                  <td>البقالة والسوبر ماركت</td>
+                  <td class="rate">8% – 10%</td>
+                  <td>على الطلبات المنفّذة والمُسلّمة للعميل فقط.</td>
+                </tr>
+                <tr>
+                  <td>القرطاسية والأدوات المكتبية</td>
+                  <td class="rate">12% – 15%</td>
+                  <td>قطاع الإطلاق الأول — يشمل الأدوات المدرسية والمكتبية.</td>
+                </tr>
+                <tr>
+                  <td>الطباعة الحرارية وخدمات الطلاب</td>
+                  <td class="rate">12% – 15%</td>
+                  <td>الخدمات المصنوعة حسب الطلب (طباعة، أبحاث، تلخيص، تصوير).</td>
+                </tr>
+                <tr>
+                  <td>الهدايا والإكسسوارات</td>
+                  <td class="rate">حتى 15%</td>
+                  <td>حسب نوع المنتج وطبيعة التغليف والتجهيز.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">هذه النسب هي نسب مرحلة الإطلاق التجريبية، وستتم مراجعتها بعد أول شهر تشغيل فعلي وإبلاغ المحلات المنضمة بأي تعديل قبل تطبيقه.</p>
+
+          <!-- حاسبة -->
+          <div class="panel" style="margin-top:30px">
+            <h3>حاسبة تقديرية: ماذا يعني ذلك لمحلك؟</h3>
+            <p class="hint">أدخل متوسط قيمة الطلب وعدد الطلبات المتوقع يومياً من المنصة، واختر قطاعك — الأرقام تقديرية للتوضيح بناءً على متوسط قيمة طلب 270 جنيهاً في تقديرات المنصة التجريبية.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label class="f" for="calc-sector">القطاع</label>
+                <select id="calc-sector">
+                  <option value="0.09">الطعام والمشروبات (متوسط 9%)</option>
+                  <option value="0.09">البقالة والسوبر ماركت (متوسط 9%)</option>
+                  <option value="0.135" selected>القرطاسية والأدوات المكتبية (متوسط 13.5%)</option>
+                  <option value="0.135">الطباعة الحرارية وخدمات الطلاب (متوسط 13.5%)</option>
+                  <option value="0.15">الهدايا والإكسسوارات (15%)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="f" for="calc-value">متوسط قيمة الطلب (جنيه)</label>
+                <input type="number" id="calc-value" value="270" min="1" step="1" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label class="f" for="calc-orders">طلبات متوقعة يومياً من المنصة</label>
+                <input type="number" id="calc-orders" value="5" min="0" step="1" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="calc-results" aria-live="polite">
+              <div class="r"><span>مبيعات شهرية عبر المنصة (30 يوماً)</span><b id="res-gross">—</b></div>
+              <div class="r"><span>عمولة المنصة التقديرية</span><b id="res-fee">—</b></div>
+              <div class="r net"><span>صافي ما يصلك شهرياً</span><b id="res-net">—</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الأسئلة الشائعة -->
+      <section id="faq">
+        <div class="wrap">
+          <h2 class="sec">الأسئلة الشائعة من أصحاب المحلات</h2>
+          <p class="sec-sub">إجابات مباشرة عن أكثر ما يُسأل عنه قبل الانضمام.</p>
+          <div class="faq">
+            <details>
+              <summary>هل أدفع أي مبلغ قبل أن أستقبل طلبات؟</summary>
+              <p>نموذج العمل الحالي قائم على العمولة فقط: نسبة من قيمة كل طلب منفّذ عبر المنصة وفق جدول العمولات أعلاه. إذا لم يصلك طلب، لا تُخصم منك عمولة.</p>
+            </details>
+            <details>
+              <summary>من المسؤول عن توصيل الطلب إلى العميل؟</summary>
+              <p>التوصيل يتم بمناديب مسجّلين في المنصة (موتوسيكلات وسيارات) يستلمون الطلب من محلك بعد تجهيزه ويوصّلونه للعميل داخل نطاق التشغيل.</p>
+            </details>
+            <details>
+              <summary>كيف ومتى أستلم قيمة مبيعاتي؟</summary>
+              <p>الدفع في المرحلة الأولى نقداً عند الاستلام: العميل يدفع عند التسليم، وتتم تسوية مستحقات محلك بعد خصم عمولة المنصة المتفق عليها لقطاعك.</p>
+            </details>
+            <details>
+              <summary>هل أستطيع تعديل منتجاتي وأسعاري؟</summary>
+              <p>نعم. صفحة محلك تعرض منتجاتك بأسعارك، ويمكن تعديل الأصناف والأسعار عند الحاجة بالتنسيق مع فريق المنصة.</p>
+            </details>
+            <details>
+              <summary>ما المناطق التي تعمل فيها المنصة حالياً؟</summary>
+              <p>تغطي المنصة حالياً قرية صبيح ومركز هيهيا ومدينة الزقازيق — محافظة الشرقية، مع التوسع للقرى والمراكز المجاورة على مراحل خلال أول 90 يوماً.</p>
+            </details>
+            <details>
+              <summary>محلي صغير ولا أبيع أونلاين من قبل — هل يناسبني الانضمام؟</summary>
+              <p>المنصة مصممة أصلاً للمحلات المحلية الصغيرة: لا تحتاج موقعاً خاصاً ولا خبرة تقنية، فقط منتجات جاهزة للعرض وطلبات تُجهّز في مواعيدها.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- نموذج الانضمام -->
+      <section class="alt" id="join">
+        <div class="wrap">
+          <h2 class="sec">طلب انضمام محل</h2>
+          <p class="sec-sub">املأ البيانات التالية وسيقوم النموذج بتجهيز ملخص طلبك — أرسله مباشرة إلى فريق منصة ليمون عبر واتساب بضغطة واحدة، أو انسخه واحتفظ به إن فضّلت ذلك.</p>
+          <div class="panel">
+            <form id="join-form" novalidate>
+              <p class="form-error" id="form-error">من فضلك أكمل الحقول المطلوبة المعلّمة بـ (*)، وتأكد أن رقم الموبايل مكوّن من 11 رقماً يبدأ بـ 01.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="f" for="f-shop">اسم المحل *</label>
+                  <input type="text" id="f-shop" required placeholder="مثال: مكتبة النور" />
+                </div>
+                <div class="field">
+                  <label class="f" for="f-owner">اسم المسؤول عن المحل *</label>
+                  <input type="text" id="f-owner" required placeholder="الاسم بالكامل" />
+                </div>
+                <div class="field">
+                  <label class="f" for="f-phone">رقم الموبايل (واتساب) *</label>
+                  <input type="tel" id="f-phone" required inputmode="tel" placeholder="01xxxxxxxxx" />
+                </div>
+                <div class="field">
+                  <label class="f" for="f-sector">نوع النشاط *</label>
+                  <select id="f-sector" required>
+                    <option value="">— اختر القطاع —</option>
+                    <option>طعام ومشروبات (أكل وشرب)</option>
+                    <option>بقالة وسوبر ماركت</option>
+                    <option>قرطاسية وأدوات مكتبية</option>
+                    <option>صيدلية</option>
+                    <option>هدايا وطباعة</option>
+                    <option>أعمال الطالب</option>
+                    <option>خدمات منزلية وصيانة</option>
+                    <option>نشاط آخر</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="f" for="f-area">القرية / المنطقة *</label>
+                  <input type="text" id="f-area" required placeholder="مثال: صبيح — هيهيا — الزقازيق" />
+                </div>
+                <div class="field">
+                  <label class="f" for="f-address">عنوان المحل</label>
+                  <input type="text" id="f-address" placeholder="الشارع وأقرب علامة مميزة" />
+                </div>
+                <div class="field full">
+                  <label class="f" for="f-notes">نبذة عن منتجاتك أو خدماتك</label>
+                  <textarea id="f-notes" placeholder="اكتب باختصار أهم ما يبيعه محلك أو يقدمه"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">تجهيز ملخص طلب الانضمام</button>
+            </form>
+
+            <div class="summary-box" id="summary-box" aria-live="polite">
+              <h4>ملخص طلب الانضمام — جاهز للإرسال</h4>
+              <pre id="summary-text"></pre>
+              <div class="row">
+                <a class="btn btn-wa" id="btn-whatsapp" href="https://wa.me/201288904626" target="_blank" rel="noopener">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="#202124" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+                  إرسال الطلب عبر واتساب
+                </a>
+                <button type="button" class="btn btn-outline" id="btn-copy">نسخ الملخص</button>
+                <button type="button" class="btn btn-outline" id="btn-download">تنزيل كملف نصي</button>
+                <span class="copied-note" id="copied-note">تم النسخ ✓</span>
+              </div>
+              <p class="summary-note">طلبك بيتبعت عبر واتساب لفريق المنصة، والفريق هيتواصل معاك بعد مراجعته. المتابعة كلها على واتساب — مفيش لوحة تحكم منفصلة للمحلات حالياً.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- نموذج مندوب التوصيل -->
+      <section id="courier">
+        <div class="wrap">
+          <h2 class="sec">قدّم طلبك كمندوب توصيل</h2>
+          <p class="sec-sub">مناديب منصة ليمون هم شركاء التشغيل: تستلم الطلبات من محلات منطقتك وتوصّلها للعملاء داخل صبيح وهيهيا والزقازيق والقرى المجاورة — بموتوسيكل أو سيارة.</p>
+          <div class="grid grid-2" style="margin-bottom:26px">
+            <div class="card">
+              <h3>ماذا ستحصل عليه؟</h3>
+              <ul class="req-list">
+                <li>مقابل مادي عن كل طلب توصّله بنجاح — يُتفق على قيمته عند قبول طلبك</li>
+                <li>طلبات داخل منطقتك وقريبة منك، بدون مشاوير بعيدة</li>
+                <li>مرونة في أوقات العمل حسب تفرّغك</li>
+                <li>تسوية منتظمة لمستحقاتك مع فريق المنصة</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>ما المطلوب منك؟</h3>
+              <ul class="req-list">
+                <li>موتوسيكل أو سيارة بحالة جيدة صالحة للعمل اليومي</li>
+                <li>رخصة قيادة سارية لفئة المركبة</li>
+                <li>موبايل ذكي عليه واتساب لاستقبال الطلبات ومتابعتها</li>
+                <li>معرفة جيدة بشوارع صبيح وهيهيا والزقازيق والقرى المجاورة</li>
+                <li>الالتزام بمواعيد الاستلام من المحلات والتسليم للعملاء</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>نموذج طلب مندوب توصيل</h3>
+            <p class="hint">املأ البيانات التالية وسيقوم النموذج بتجهيز ملخص طلبك — أرسله مباشرة إلى فريق منصة ليمون عبر واتساب بضغطة واحدة، أو انسخه واحتفظ به إن فضّلت ذلك.</p>
+            <form id="courier-form" novalidate>
+              <p class="form-error" id="c-form-error">من فضلك أكمل الحقول المطلوبة المعلّمة بـ (*)، وتأكد أن رقم الموبايل مكوّن من 11 رقماً يبدأ بـ 01.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="f" for="c-name">الاسم بالكامل *</label>
+                  <input type="text" id="c-name" required placeholder="الاسم رباعياً كما في البطاقة" />
+                </div>
+                <div class="field">
+                  <label class="f" for="c-phone">رقم الموبايل (واتساب) *</label>
+                  <input type="tel" id="c-phone" required inputmode="tel" placeholder="01xxxxxxxxx" />
+                </div>
+                <div class="field">
+                  <label class="f" for="c-vehicle">نوع المركبة *</label>
+                  <select id="c-vehicle" required>
+                    <option value="">— اختر نوع المركبة —</option>
+                    <option>موتوسيكل</option>
+                    <option>سيارة</option>
+                    <option>دراجة هوائية</option>
+                    <option>أخرى</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="f" for="c-area">القرية / المنطقة *</label>
+                  <input type="text" id="c-area" required placeholder="مثال: صبيح — هيهيا — الزقازيق" />
+                </div>
+                <div class="field">
+                  <label class="f" for="c-license">رخصة قيادة سارية</label>
+                  <select id="c-license">
+                    <option>نعم — سارية</option>
+                    <option>قيد الاستخراج / التجديد</option>
+                    <option>لا توجد رخصة</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="f" for="c-hours">أوقات التفرّغ المفضلة</label>
+                  <input type="text" id="c-hours" placeholder="مثال: من 10 صباحاً إلى 10 مساءً" />
+                </div>
+                <div class="field full">
+                  <label class="f" for="c-notes">أي معلومات إضافية</label>
+                  <textarea id="c-notes" placeholder="خبرة سابقة في التوصيل، مناطق تعرفها جيداً، أو أي ملاحظات"></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">تجهيز ملخص طلب المندوب</button>
+            </form>
+
+            <div class="summary-box" id="c-summary-box" aria-live="polite">
+              <h4>ملخص طلب مندوب التوصيل — جاهز للإرسال</h4>
+              <pre id="c-summary-text"></pre>
+              <div class="row">
+                <a class="btn btn-wa" id="c-btn-whatsapp" href="https://wa.me/201288904626" target="_blank" rel="noopener">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="#202124" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+                  إرسال الطلب عبر واتساب
+                </a>
+                <button type="button" class="btn btn-outline" id="c-btn-copy">نسخ الملخص</button>
+                <button type="button" class="btn btn-outline" id="c-btn-download">تنزيل كملف نصي</button>
+                <span class="copied-note" id="c-copied-note">تم النسخ ✓</span>
+              </div>
+              <p class="summary-note">طلبك بيتبعت عبر واتساب لفريق المنصة، والفريق هيتواصل معاك بعد مراجعته. المتابعة كلها على واتساب — مفيش لوحة تحكم منفصلة للمناديب حالياً.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- دعوة أخيرة -->
+      <div class="cta-band">
+        <div class="wrap">
+          <div>
+            <h2>الانضمام في مرحلة الإطلاق مفتوح لمحلات صبيح وهيهيا والزقازيق</h2>
+            <p>نبدأ بعدد محدود من المحلات في كل قطاع حتى نضمن جودة التوصيل وسرعة تجهيز الطلبات.</p>
+          </div>
+          <a class="btn btn-light" href="#join">سجّل محلك الآن</a>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <svg width="30" height="35" viewBox="0 0 112 132" aria-hidden="true" style="margin-bottom:10px">
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 43 H34 M3 59 H29 M13 75 H34" stroke="#F5D928" stroke-width="7" fill="none"/>
+                <path d="M67 18 C43 18 27 36 27 58 C27 82 51 108 67 128 C83 108 107 82 107 58 C107 36 91 18 67 18Z" fill="#F5D928"/>
+                <path d="M67 42 C55 34 43 44 43 60 C43 75 54 88 67 94 C80 88 91 75 91 60 C91 44 79 34 67 42Z" fill="#202124"/>
+                <path d="M69 19 C73 5 91 1 104 7 C99 21 85 29 69 19Z" fill="#76B947"/>
+              </g>
+            </svg>
+            <h4>منصة ليمون — Lemon Platform</h4>
+            <p class="foot-slogan">كل طلباتك… لباب البيت</p>
+            <p>منصة طلبات محلية تربط محلات المنطقة بعملائها: العميل يطلب من محلات بلده، والمحل يجهّز، ومناديب المنصة يوصّلون — والتغطية تشمل صبيح وهيهيا والزقازيق، محافظة الشرقية.</p>
+          </div>
+          <div>
+            <h4>أقسام الموقع</h4>
+            <ul>
+              <li><a href="#benefits">مزايا الانضمام</a></li>
+              <li><a href="#how">كيف تعمل المنصة</a></li>
+              <li><a href="#sectors">الأقسام</a></li>
+              <li><a href="#fees">جدول العمولات</a></li>
+              <li><a href="#faq">الأسئلة الشائعة</a></li>
+              <li><a href="#courier">انضم كمندوب توصيل</a></li>
+              <li><a href="#admin">صفحة الإدارة</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>لمن هذه الصفحة؟</h4>
+            <ul>
+              <li><a href="#join">أصحاب المحلات والتجّار</a></li>
+              <li><a href="#courier">مناديب التوصيل</a></li>
+              <li><a href="#sectors">المطاعم ومحلات البقالة</a></li>
+              <li><a href="#sectors">المكتبات وقطاع القرطاسية</a></li>
+              <li><a href="#sectors">الهدايا والطباعة وأعمال الطالب</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>منصة ليمون © 2026 — صبيح، هيهيا، الزقازيق — الشرقية</span>
+          <span>تواصل معنا عبر واتساب: <a href="https://wa.me/201288904626" target="_blank" rel="noopener"><span dir="ltr">+201288904626</span></a></span>
+          <span>صفحة تعريفية للتجّار — نسب العمولات خاصة بمرحلة الإطلاق التجريبية</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- صفحة الإدارة -->
+    <div id="admin-view" hidden>
+      <div class="admin-top">
+        <div class="wrap admin-top-in">
+          <strong>لوحة إدارة — منصة ليمون</strong>
+          <div class="row">
+            <button type="button" class="btn btn-ghostlight" id="admin-logout" hidden>تسجيل الخروج</button>
+            <a class="btn btn-lemon" href="#top">عودة إلى الموقع</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap admin-body">
+
+        <div class="admin-note" role="note">
+          <strong>ملحوظة:</strong>
+          <span>الصفحة دي بتعرض الطلبات المقدّمة من هذا المتصفح فقط، والـPIN مؤقت لهذه الجلسة وليس حماية فعلية. السجل الحقيقي هو رسائل واتساب.</span>
+        </div>
+
+        <div class="panel admin-pin" id="admin-setup">
+          <h3>إعداد الدخول لأول مرة</h3>
+          <p class="hint">اختر رمز PIN خاصاً بالإدارة (4 أرقام على الأقل). الرمز صالح على هذا الجهاز خلال الجلسة الحالية فقط.</p>
+          <form id="admin-setup-form" novalidate>
+            <p class="form-error" id="admin-setup-error">من فضلك أدخل رمزاً من 4 أرقام على الأقل، وتأكد أن حقل التأكيد مطابق تماماً.</p>
+            <div class="field">
+              <label class="f" for="pin-new">رمز PIN الجديد</label>
+              <input type="password" id="pin-new" inputmode="numeric" autocomplete="new-password" />
+            </div>
+            <div class="field">
+              <label class="f" for="pin-confirm">تأكيد الرمز</label>
+              <input type="password" id="pin-confirm" inputmode="numeric" autocomplete="new-password" />
+            </div>
+            <button type="submit" class="btn btn-primary">حفظ الرمز والدخول</button>
+          </form>
+        </div>
+
+        <div class="panel admin-pin" id="admin-login" hidden>
+          <h3>دخول الإدارة</h3>
+          <p class="hint">أدخل رمز PIN للوصول إلى لوحة الإدارة.</p>
+          <form id="admin-login-form" novalidate>
+            <p class="form-error" id="admin-login-error">الرمز غير صحيح — حاول مرة أخرى.</p>
+            <div class="field">
+              <label class="f" for="pin-enter">رمز PIN</label>
+              <input type="password" id="pin-enter" inputmode="numeric" autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn btn-primary">دخول</button>
+          </form>
+        </div>
+
+        <div id="admin-dash" hidden>
+          <div class="admin-stats">
+            <div class="r"><span>طلبات انضمام المحلات — هذه الجلسة</span><b id="stat-shops">0</b></div>
+            <div class="r"><span>طلبات مناديب التوصيل — هذه الجلسة</span><b id="stat-couriers">0</b></div>
+            <div class="r"><span>إجمالي الطلبات المستلمة</span><b id="stat-total">0</b></div>
+          </div>
+
+          <div class="admin-block">
+            <h3>طلبات انضمام المحلات</h3>
+            <div id="shops-empty" class="empty-note">لا توجد طلبات محلات بعد — أي طلب يُجهَّز من نموذج «طلب انضمام محل» في هذه الصفحة يظهر هنا فوراً.</div>
+            <div class="table-box" id="shops-table-box" hidden>
+              <table>
+                <thead><tr><th>اسم المحل</th><th>النشاط</th><th>المنطقة</th><th>الموبايل</th></tr></thead>
+                <tbody id="shops-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-block">
+            <h3>طلبات مناديب التوصيل</h3>
+            <div id="couriers-empty" class="empty-note">لا توجد طلبات مناديب بعد — أي طلب يُجهَّز من نموذج «قدّم طلبك كمندوب توصيل» في هذه الصفحة يظهر هنا فوراً.</div>
+            <div class="table-box" id="couriers-table-box" hidden>
+              <table>
+                <thead><tr><th>الاسم</th><th>المركبة</th><th>المنطقة</th><th>الموبايل</th></tr></thead>
+                <tbody id="couriers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>إعدادات الاستقبال</h3>
+            <p class="hint" style="margin-bottom:8px">رقم واتساب استقبال طلبات المحلات والمناديب:</p>
+            <p style="margin:0;font-weight:800;font-size:18px"><a href="https://wa.me/201288904626" target="_blank" rel="noopener"><span dir="ltr">+201288904626</span></a></p>
+            <p class="hint" style="margin:14px 0 0">نسب العمولات الحالية معروضة في «جدول العمولات» بصفحة التجّار، وطريقة الدفع في مرحلة الإطلاق هي الكاش عند الاستلام.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var fmt = function (n) {
+          return Math.round(n).toLocaleString("ar-EG") + " ج.م";
+        };
+
+        /* Applications submitted during this session (shown in the admin page) */
+        var shopApps = [];
+        var courierApps = [];
+
+        /* ---------- Commission calculator ---------- */
+        var cSector = document.getElementById("calc-sector");
+        var cValue = document.getElementById("calc-value");
+        var cOrders = document.getElementById("calc-orders");
+        var rGross = document.getElementById("res-gross");
+        var rFee = document.getElementById("res-fee");
+        var rNet = document.getElementById("res-net");
+
+        function runCalc() {
+          var rate = parseFloat(cSector.value) || 0;
+          var value = parseFloat(cValue.value) || 0;
+          var orders = parseFloat(cOrders.value) || 0;
+          var gross = Math.round(value * orders * 30);
+          var fee = Math.round(gross * rate);
+          rGross.textContent = fmt(gross);
+          rFee.textContent = fmt(fee);
+          rNet.textContent = fmt(gross - fee);
+        }
+        [cSector, cValue, cOrders].forEach(function (el) {
+          el.addEventListener("input", runCalc);
+          el.addEventListener("change", runCalc);
+        });
+        runCalc();
+
+        /* ---------- Join form ---------- */
+        var form = document.getElementById("join-form");
+        var errBox = document.getElementById("form-error");
+        var sumBox = document.getElementById("summary-box");
+        var sumText = document.getElementById("summary-text");
+        var copiedNote = document.getElementById("copied-note");
+        var lastSummary = "";
+
+        function val(id) {
+          return document.getElementById(id).value.trim();
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var shop = val("f-shop");
+          var owner = val("f-owner");
+          var phone = val("f-phone").replace(/[\s-]/g, "");
+          var sector = val("f-sector");
+          var area = val("f-area");
+          var address = val("f-address");
+          var notes = val("f-notes");
+
+          var phoneOk = /^01\d{9}$/.test(phone);
+          if (!shop || !owner || !sector || !area || !phoneOk) {
+            errBox.classList.add("show");
+            sumBox.classList.remove("show");
+            errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          errBox.classList.remove("show");
+
+          var lines = [
+            "طلب انضمام محل — منصة ليمون",
+            "———————————",
+            "اسم المحل: " + shop,
+            "المسؤول: " + owner,
+            "رقم الموبايل (واتساب): " + phone,
+            "نوع النشاط: " + sector,
+            "القرية / المنطقة: " + area
+          ];
+          if (address) lines.push("عنوان المحل: " + address);
+          if (notes) lines.push("نبذة عن المنتجات / الخدمات: " + notes);
+          shopApps.push({ shop: shop, sector: sector, area: area, phone: phone });
+          lastSummary = lines.join("\n");
+          document.getElementById("btn-whatsapp").href =
+            "https://wa.me/201288904626?text=" + encodeURIComponent(lastSummary);
+          sumText.textContent = lastSummary;
+          sumBox.classList.add("show");
+          copiedNote.classList.remove("show");
+          sumBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.getElementById("btn-copy").addEventListener("click", function () {
+          function done() {
+            copiedNote.classList.add("show");
+            setTimeout(function () { copiedNote.classList.remove("show"); }, 3000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastSummary).then(done, function () { fallback(); });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = lastSummary;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (err) { /* user can copy manually from the box */ }
+            document.body.removeChild(ta);
+          }
+        });
+
+        document.getElementById("btn-download").addEventListener("click", function () {
+          var blob = new Blob([lastSummary], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "lemon-join-request.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        });
+
+        /* ---------- Shared summary helpers (copy / download) ---------- */
+        function copySummary(text, noteEl) {
+          function done() {
+            noteEl.classList.add("show");
+            setTimeout(function () { noteEl.classList.remove("show"); }, 3000);
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (err) { /* user can copy manually from the box */ }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+          } else {
+            fallback();
+          }
+        }
+        function downloadSummary(text, filename) {
+          var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        }
+
+        /* ---------- Courier application form ---------- */
+        var cForm = document.getElementById("courier-form");
+        var cErr = document.getElementById("c-form-error");
+        var cSumBox = document.getElementById("c-summary-box");
+        var cSumText = document.getElementById("c-summary-text");
+        var cCopied = document.getElementById("c-copied-note");
+        var cLastSummary = "";
+
+        cForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = val("c-name");
+          var phone = val("c-phone").replace(/[\s-]/g, "");
+          var vehicle = val("c-vehicle");
+          var area = val("c-area");
+          var license = val("c-license");
+          var hours = val("c-hours");
+          var notes = val("c-notes");
+
+          var phoneOk = /^01\d{9}$/.test(phone);
+          if (!name || !vehicle || !area || !phoneOk) {
+            cErr.classList.add("show");
+            cSumBox.classList.remove("show");
+            cErr.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+          cErr.classList.remove("show");
+
+          var lines = [
+            "طلب انضمام مندوب توصيل — منصة ليمون",
+            "———————————",
+            "الاسم بالكامل: " + name,
+            "رقم الموبايل (واتساب): " + phone,
+            "نوع المركبة: " + vehicle,
+            "القرية / المنطقة: " + area,
+            "رخصة القيادة: " + license
+          ];
+          if (hours) lines.push("أوقات التفرغ المفضلة: " + hours);
+          if (notes) lines.push("معلومات إضافية: " + notes);
+          cLastSummary = lines.join("\n");
+          courierApps.push({ name: name, vehicle: vehicle, area: area, phone: phone });
+          document.getElementById("c-btn-whatsapp").href =
+            "https://wa.me/201288904626?text=" + encodeURIComponent(cLastSummary);
+          cSumText.textContent = cLastSummary;
+          cSumBox.classList.add("show");
+          cCopied.classList.remove("show");
+          cSumBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.getElementById("c-btn-copy").addEventListener("click", function () {
+          copySummary(cLastSummary, cCopied);
+        });
+        document.getElementById("c-btn-download").addEventListener("click", function () {
+          downloadSummary(cLastSummary, "lemon-courier-request.txt");
+        });
+
+        /* ---------- Admin page ---------- */
+        var adminView = document.getElementById("admin-view");
+        var adminPin = null;
+        var adminAuthed = false;
+        var setupBox = document.getElementById("admin-setup");
+        var loginBox = document.getElementById("admin-login");
+        var dashBox = document.getElementById("admin-dash");
+        var logoutBtn = document.getElementById("admin-logout");
+
+        function fillRows(tbody, rows, keys) {
+          tbody.textContent = "";
+          rows.forEach(function (r) {
+            var tr = document.createElement("tr");
+            keys.forEach(function (k) {
+              var td = document.createElement("td");
+              td.textContent = r[k];
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+        }
+
+        function renderAdmin() {
+          document.getElementById("stat-shops").textContent = shopApps.length;
+          document.getElementById("stat-couriers").textContent = courierApps.length;
+          document.getElementById("stat-total").textContent = shopApps.length + courierApps.length;
+          document.getElementById("shops-empty").hidden = shopApps.length > 0;
+          document.getElementById("shops-table-box").hidden = shopApps.length === 0;
+          document.getElementById("couriers-empty").hidden = courierApps.length > 0;
+          document.getElementById("couriers-table-box").hidden = courierApps.length === 0;
+          fillRows(document.getElementById("shops-tbody"), shopApps, ["shop", "sector", "area", "phone"]);
+          fillRows(document.getElementById("couriers-tbody"), courierApps, ["name", "vehicle", "area", "phone"]);
+        }
+
+        function refreshAdminGate() {
+          setupBox.hidden = !!adminPin;
+          loginBox.hidden = !adminPin || adminAuthed;
+          dashBox.hidden = !adminAuthed;
+          logoutBtn.hidden = !adminAuthed;
+          if (adminAuthed) renderAdmin();
+        }
+
+        function showAdmin() {
+          document.body.classList.add("admin-mode");
+          adminView.hidden = false;
+          window.scrollTo(0, 0);
+          refreshAdminGate();
+        }
+        function showSite() {
+          document.body.classList.remove("admin-mode");
+          adminView.hidden = true;
+        }
+        function route() {
+          if (window.location.hash === "#admin") { showAdmin(); } else { showSite(); }
+        }
+        window.addEventListener("hashchange", route);
+        route();
+
+        document.getElementById("admin-setup-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var p1 = document.getElementById("pin-new").value;
+          var p2 = document.getElementById("pin-confirm").value;
+          var err = document.getElementById("admin-setup-error");
+          if (p1.length < 4 || p1 !== p2) {
+            err.classList.add("show");
+            return;
+          }
+          err.classList.remove("show");
+          adminPin = p1;
+          adminAuthed = true;
+          document.getElementById("pin-new").value = "";
+          document.getElementById("pin-confirm").value = "";
+          refreshAdminGate();
+        });
+
+        document.getElementById("admin-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var entered = document.getElementById("pin-enter").value;
+          var err = document.getElementById("admin-login-error");
+          if (entered !== adminPin) {
+            err.classList.add("show");
+            return;
+          }
+          err.classList.remove("show");
+          adminAuthed = true;
+          document.getElementById("pin-enter").value = "";
+          refreshAdminGate();
+        });
+
+        logoutBtn.addEventListener("click", function () {
+          adminAuthed = false;
+          refreshAdminGate();
+          window.scrollTo(0, 0);
+        });
+      })();
+    </script>
+  <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function () {}); }</script>
+</body>
+</html>
