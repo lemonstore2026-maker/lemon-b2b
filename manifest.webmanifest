@@ -24,7 +24,7 @@
   ],
   "lang": "ar",
   "name": "منصة ليمون — موقع التجّار",
-  "orientation": "portrait",
+  "description": "منصة ليمون للتجّار وأصحاب المحلات ومناديب التوصيل — صبيح وهيهيا والزقازيق.",
   "scope": "./",
   "short_name": "تجّار ليمون",
   "start_url": "./index.html",
