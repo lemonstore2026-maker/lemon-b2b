@@ -1,0 +1,123 @@
+/* LEMON B2B — central icons in context + drag-&-drop customize mode.
+   Icons come only from assets/lemon-icons/ (sprite.svg + lemon-icons.css);
+   this file only places them and styles the customize UI. */
+.lemon-icon { color: currentColor; }
+button:hover .lemon-icon, a:hover .lemon-icon, .lemon-icon:hover { color: currentColor; }
+button:disabled .lemon-icon { color: currentColor; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* icon + label rows */
+.brand { flex: none; }
+.brand .name strong, .brand .name small { white-space: nowrap; }
+header.site .wrap { gap: 12px; max-width: 1280px; }
+@media (max-width: 1240px) {
+  section[id] { scroll-margin-top: 138px; }
+  header.site .wrap { flex-wrap: wrap; row-gap: 6px; }
+  nav.main { order: 3; width: 100%; margin-inline-start: 0; flex-wrap: nowrap;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+  nav.main::-webkit-scrollbar { display: none; }
+  nav.main .dnd-wrap { flex: none; }
+  #customize-toggle { margin-inline-start: auto; }
+}
+nav.main { gap: 2px; }
+nav.main a { gap: 6px; padding: 8px 6px; font-size: 14.5px; white-space: nowrap; }
+nav.main a .lemon-icon { width: 18px; height: 18px; }
+nav.main .btn { padding: 9px 14px; }
+.sec-btn { gap: 8px; }
+.cat-list li { display: inline-flex; align-items: center; gap: 8px; }
+h2.sec, h3.with-icon, h2.with-icon { display: flex; align-items: center; gap: 10px; }
+h2.sec .lemon-icon, h3.with-icon .lemon-icon, h2.with-icon .lemon-icon { color: var(--green-text); }
+.faq summary { gap: 10px; }
+.faq summary .lemon-icon { margin-inline-start: auto; flex: none; transition: transform .18s ease; }
+.faq details[open ] summary .lemon-icon { transform: rotate(45deg); }
+.req-list li { align-items: flex-start; }
+.req-list li .lemon-icon { color: var(--green-text); flex: none; margin-top: 4px; }
+.admin-stats .r { position: relative; }
+.admin-stats .r > .lemon-icon { position: absolute; inset-inline-end: 16px; bottom: 14px; color: var(--green-text); }
+.btn-customize { padding: 8px 14px; min-height: 42px; margin-inline-start: 4px; flex: none; }
+.admin-top-in .btn-customize { margin-inline-start: 0; }
+
+/* ---------- customize mode ---------- */
+body.customizing [data-dnd-id] { outline: 2px dashed var(--border-strong); outline-offset: 3px; }
+body.customizing main > [data-dnd-id] { outline-offset: -6px; }
+body:not(.customizing) .dnd-hidden { display: none !important; }
+body.customizing .dnd-hidden { opacity: .45; outline-style: dotted; }
+body.customizing a[data-dnd-id], body.customizing .dnd-wrap a { cursor: default; }
+body.customizing [data-dnd-id] .lemon-icon[data-icon] { cursor: pointer; }
+body.customizing [data-dnd-id] .lemon-icon[data-icon]:hover { transform: scale(1.18); }
+
+/* per-item tools: drag handle + eye (injected by customize.js, customize mode only) */
+.dnd-tools { display: none; }
+body.customizing .dnd-tools {
+  display: inline-flex; gap: 2px; align-items: center; flex: none;
+  background: var(--lemon); border-radius: 999px; padding: 2px; z-index: 6;
+  box-shadow: 0 2px 8px rgba(21,61,50,.25);
+}
+.dnd-tools button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; min-height: 34px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--charcoal); cursor: pointer; font-family: inherit;
+}
+.dnd-tools button:hover { background: rgba(21,61,50,.14); }
+.dnd-handle { touch-action: none; cursor: grab; }
+.dnd-handle:active { cursor: grabbing; }
+/* overlay tools on cards / sections / widgets */
+body.customizing .dnd-tools--overlay { position: absolute; inset-inline-end: 10px; top: 10px; }
+body.customizing main > [data-dnd-id] > .dnd-tools--overlay { top: 16px; inset-inline-end: 16px; }
+[data-dnd-id] { position: relative; }
+.hero[data-dnd-id], .cta-band[data-dnd-id] { position: relative; }
+/* inline tools inside chips / nav wrappers / list items */
+.dnd-wrap { display: inline-flex; align-items: center; gap: 6px; }
+body.customizing .cat-list li .dnd-tools { margin-inline-end: 2px; }
+body.customizing .faq summary { padding-inline-end: 92px; }
+
+/* dragging + drop indicator */
+.dnd-dragging { opacity: .55; outline: 3px solid var(--green) !important; outline-offset: 2px;
+  box-shadow: 0 14px 30px rgba(21,61,50,.28); z-index: 7; }
+body.dnd-active { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+body.dnd-active * { cursor: grabbing !important; }
+.dnd-drop-before { box-shadow: inset 0 5px 0 0 var(--green); }
+.dnd-drop-after { box-shadow: inset 0 -5px 0 0 var(--green); }
+[data-dnd-axis="x"] .dnd-drop-before, [data-dnd-axis="grid"] .dnd-drop-before {
+  box-shadow: inset -5px 0 0 0 var(--green); }
+[data-dnd-axis="x"] .dnd-drop-after, [data-dnd-axis="grid"] .dnd-drop-after {
+  box-shadow: inset 5px 0 0 0 var(--green); }
+
+/* customize bar */
+#customize-bar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 90;
+  background: var(--card); color: var(--ink);
+  border-top: 3px solid var(--lemon); box-shadow: 0 -10px 30px rgba(21,61,50,.22);
+  max-height: 62vh; overflow-y: auto;
+}
+.customize-in { padding-top: 14px; padding-bottom: 16px; }
+.customize-title { margin: 0 0 4px; font-weight: 900; font-size: 17px;
+  display: flex; align-items: center; gap: 8px; }
+.customize-title .lemon-icon { color: var(--green-text); }
+.customize-hint { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+.hint-ic { display: inline-flex; vertical-align: middle; background: var(--lemon);
+  color: var(--charcoal); border-radius: 999px; padding: 2px; }
+#dnd-tray { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#dnd-tray[hidden] { display: none; }
+.tray-label { font-weight: 800; font-size: 14.5px; }
+#dnd-tray-items { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.tray-chip { display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+  font-weight: 700; font-size: 14px; padding: 7px 14px; min-height: 40px; border-radius: 999px;
+  border: 1px dashed var(--border-strong); background: var(--bg); color: var(--ink); cursor: pointer; }
+.tray-chip:hover { border-color: var(--green); }
+.customize-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.customize-note { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; }
+body.customizing { padding-bottom: 260px; }
+
+@media (max-width: 620px) {
+  .btn-customize span { display: none; }
+  .btn-customize { padding: 8px 12px; }
+  body.customizing { padding-bottom: 340px; }
+  .dnd-tools button { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq summary .lemon-icon, body.customizing [data-dnd-id] .lemon-icon[data-icon] { transition: none; }
+  body.customizing [data-dnd-id] .lemon-icon[data-icon]:hover { transform: none; }
+}
